@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="MailApp">
+  <Id>65f38b28-6dd7-4c50-8b0a-30f6cc712b29</Id>
+  <Version>1.0.0.0</Version><ProviderName>Personal</ProviderName><DefaultLocale>fr-FR</DefaultLocale>
+  <DisplayName DefaultValue="Outlook Keyword Guard"/><Description DefaultValue="Controle des mots interdits avant envoi des mails et invitations."/>
+  <IconUrl DefaultValue="https://FLCH2.github.io/outlook-keyword-guard/icon.png"/>
+  <HighResolutionIconUrl DefaultValue="https://FLCH2.github.io/outlook-keyword-guard/icon.png"/>
+  <SupportUrl DefaultValue="https://github.com/FLCH2/outlook-keyword-guard"/>
+  <AppDomains><AppDomain>https://FLCH2.github.io</AppDomain></AppDomains>
+  <Hosts><Host Name="Mailbox"/></Hosts>
+  <Requirements><Sets><Set Name="Mailbox" MinVersion="1.12"/></Sets></Requirements>
+  <FormSettings><Form xsi:type="ItemRead"><DesktopSettings><SourceLocation DefaultValue="https://FLCH2.github.io/outlook-keyword-guard/commands.html"/><RequestedHeight>250</RequestedHeight></DesktopSettings></Form></FormSettings>
+  <Permissions>ReadItem</Permissions><Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Requirements><bt:Sets DefaultMinVersion="1.12"><bt:Set Name="Mailbox"/></bt:Sets></Requirements>
+      <Hosts><Host xsi:type="MailHost"><Runtimes><Runtime resid="Runtime.Url"><Override type="javascript" resid="Runtime.JS"/></Runtime></Runtimes>
+        <DesktopFormFactor><FunctionFile resid="Runtime.Url"/>
+          <ExtensionPoint xsi:type="LaunchEvent"><LaunchEvents>
+            <LaunchEvent Type="OnMessageSend" FunctionName="checkBeforeSend" SendMode="SoftBlock"/>
+            <LaunchEvent Type="OnAppointmentSend" FunctionName="checkBeforeSend" SendMode="SoftBlock"/>
+          </LaunchEvents><SourceLocation resid="Runtime.Url"/></ExtensionPoint>
+        </DesktopFormFactor></Host></Hosts>
+      <Resources><bt:Urls><bt:Url id="Runtime.Url" DefaultValue="https://FLCH2.github.io/outlook-keyword-guard/commands.html"/><bt:Url id="Runtime.JS" DefaultValue="https://FLCH2.github.io/outlook-keyword-guard/commands.js"/></bt:Urls></Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>
