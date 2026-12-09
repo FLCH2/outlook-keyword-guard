@@ -1,7 +1,9 @@
 /* Outlook Keyword Guard: no message data is transmitted or stored. */
 (function () {
   'use strict';
-  const BLOCKED_WORDS = ['TESTBLOCAGE'];
+  const BLOCKED_WORDS = [
+  'croissant',
+  'pain au chocolat'];
   function getAsync(field) {
     return new Promise((resolve, reject) => {
       field.getAsync(function (r) {
