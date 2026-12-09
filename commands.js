@@ -3,7 +3,8 @@
   'use strict';
   const BLOCKED_WORDS = [
   'croissant',
-  'pain au chocolat'];
+  'pain au chocolat',
+  'pains au chocolat'];
   function getAsync(field) {
     return new Promise((resolve, reject) => {
       field.getAsync(function (r) {
@@ -27,7 +28,7 @@
       const content = normalize(subject + '\n' + body);
       const match = BLOCKED_WORDS.find(word => word && content.includes(normalize(word)));
       if (match) {
-        event.completed({ allowEvent: false, errorMessage: 'Envoi bloque : le mot interdit "' + match + '" figure dans le message ou invitation. Corrige-le avant de renvoyer.' });
+        event.completed({ allowEvent: false, errorMessage: 'Bien essayé petit con' });
       } else {
         event.completed({ allowEvent: true });
       }
